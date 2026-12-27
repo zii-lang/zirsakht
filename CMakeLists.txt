@@ -4,7 +4,7 @@ project(zirsakht LANGUAGES C CXX)
 
 set(CMAKE_C_STANDARD 99)
 set(CMAKE_C_STANDARD_REQUIRED YES)
-set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED YES)
 
 include(FetchContent)
@@ -82,6 +82,7 @@ if(ZIRSAKHT_BUILD_SHARED)
 			${zirsakht_cxxflags}
 			${zirsakht_cxxflags_shared}
 	)
+	target_compile_features(zirsakht-shared PUBLIC cxx_std_23)
 	target_link_libraries(zirsakht-shared PUBLIC ${zirsakht_libraries})
 	target_include_directories(zirsakht-shared
 		PUBLIC
@@ -114,6 +115,7 @@ if(ZIRSAKHT_BUILD_STATIC)
 			${zirsakht_cxxflags}
 			${zirsakht_cxxflags_static}
 	)
+	target_compile_features(zirsakht-static PUBLIC cxx_std_23)
 	target_link_libraries(zirsakht-static PUBLIC ${zirsakht_libraries})
 	target_include_directories(zirsakht-static
 		PUBLIC
